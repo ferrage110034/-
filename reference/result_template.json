@@ -1,0 +1,29 @@
+{
+  "_READ_ME": [
+    "这是 result.json 的骨架：复制到 /app/output/result.json 后（1）填真实值（2）删掉所有 _READ_ME_* 键（3）补上 output_contract 里出现的每个字段。",
+    "契约字段名逐字复制，不要翻译或改名；契约没有的评分字段不要发明。",
+    "所有路径必须真实存在；不确定就写 skipped 并进 limitations，不要编造。"
+  ],
+  "case_id": "<原样抄 case.json 的 case_id>",
+  "status": "completed",
+  "figures": [
+    {
+      "id": "fig1",
+      "title": "<该图标题，原文>",
+      "svg": "figures/fig1.svg",
+      "png": null,
+      "node_count_in": 0,
+      "node_count_out": 0
+    }
+  ],
+  "style_profile": "style_profile.json",
+  "asset_map": "asset_map.json",
+  "outputs": {
+    "figures_dir": "figures"
+  },
+  "limitations": [],
+  "_READ_ME_OUTPUT_CONTRACT": [
+    "output_contract 里每个键都要在顶层（或契约指定的位置）出现，值必须是真实值或文件路径。",
+    "若契约要求 result.json 里带 result 数组 / metrics 之类的结构，按契约的嵌套层级写，不要压平。"
+  ]
+}

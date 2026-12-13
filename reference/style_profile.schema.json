@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://play.bohrium.com/schemas/figure-style-profile/v1",
+  "title": "Figure series style profile",
+  "description": "系列科研插图的单一事实来源。所有图稿只允许引用这里的 token。",
+  "type": "object",
+  "required": ["version", "canvas", "palette", "typography", "strokes"],
+  "additionalProperties": true,
+  "properties": {
+    "version": {
+      "type": "string",
+      "description": "语义化版本；新增符号或调整 token 时 bump 次版本号",
+      "pattern": "^[0-9]+\\.[0-9]+$"
+    },
+    "title": { "type": "string" },
+    "canvas": {
+      "type": "object",
+      "required": ["viewBox", "width", "height", "margin"],
+      "properties": {
+        "viewBox": { "type": "string", "pattern": "^0 0 [0-9]+ [0-9]+$" },
+        "width": { "type": "integer", "minimum": 100 },
+        "height": { "type": "integer", "minimum": 100 },
+        "margin": { "type": "number", "minimum": 0 }
+      }
+    },
+    "palette": {
+      "type": "object",
+      "description": "角色到颜色的映射。图稿里只能出现这里的值。",
+      "required": ["ink", "primary", "secondary", "accent", "neutral_1", "neutral_2", "neutral_3", "background"],
+      "additionalProperties": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" }
+    },
+    "typography": {
+      "type": "object",
+      "required": ["family", "scale"],
+      "properties": {
+        "family": { "type": "string" },
+        "fallback": { "type": "string" },
+        "scale": {
+          "type": "array",
+          "description": "字号阶，从大到小，最多 5 级；图稿只能用这里的值",
+          "minItems": 1,
+          "maxItems": 5,
+          "items": { "type": "number", "minimum": 6, "maximum": 200 }
+        },
+        "weights": { "type": "array", "items": { "type": "integer" } }
+      }
+    },
+    "strokes": {
+      "type": "object",
+      "required": ["primary", "detail", "radius"],
+      "properties": {
+        "primary": { "type": "number" },
+        "detail": { "type": "number" },
+        "radius": { "type": "number" },
+        "cap": { "enum": ["butt", "round", "square"] },
+        "join": { "enum": ["miter", "round", "bevel"] }
+      }
+    },
+    "icons": {
+      "type": "object",
+      "properties": {
+        "grid": { "type": "integer" },
+        "stroke": { "type": "number" },
+        "fill": { "enum": ["none", "currentColor"] }
+      }
+    },
+    "labels": {
+      "type": "object",
+      "properties": {
+        "panel_format": { "type": "string", "examples": ["(a)"] },
+        "panel_anchor": { "enum": ["top-left", "top-right", "bottom-left", "bottom-right"] },
+        "title_anchor": { "enum": ["top-left", "top-center"] },
+        "legend_position": { "enum": ["top-right", "bottom", "none"] }
+      }
+    },
+    "symbols": {
+      "type": "array",
+      "description": "已锁定的对象符号清单；与 asset_map.symbols 对应",
+      "items": {
+        "type": "object",
+        "required": ["id", "role"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^(obj|ico)-[a-z0-9-]+$" },
+          "role": { "type": "string" }
+        }
+      }
+    },
+    "export": {
+      "type": "object",
+      "properties": {
+        "svg_decimals": { "type": "integer", "minimum": 0, "maximum": 4 },
+        "png": { "type": "boolean" }
+      }
+    },
+    "decisions": {
+      "type": "array",
+      "description": "样式取舍记录：每条写 冲突 → 选择 → 理由",
+      "items": { "type": "string" }
+    }
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "version": "1.0",
+  "title": "科研系列图 · 统一视觉语言（默认档）",
+  "canvas": {
+    "viewBox": "0 0 1200 800",
+    "width": 1200,
+    "height": 800,
+    "margin": 64
+  },
+  "palette": {
+    "ink": "#1B1B1B",
+    "primary": "#0072B2",
+    "secondary": "#E69F00",
+    "accent": "#D55E00",
+    "neutral_1": "#F2F2F2",
+    "neutral_2": "#C9C9C9",
+    "neutral_3": "#7A7A7A",
+    "background": "#FFFFFF",
+    "ok": "#009E73",
+    "alert": "#CC79A7"
+  },
+  "typography": {
+    "family": "Inter, Helvetica Neue, Arial, sans-serif",
+    "fallback": "sans-serif",
+    "scale": [40, 30, 24, 20, 16],
+    "weights": [400, 600]
+  },
+  "strokes": {
+    "primary": 2.5,
+    "detail": 1.5,
+    "radius": 8,
+    "cap": "round",
+    "join": "round"
+  },
+  "icons": {
+    "grid": 24,
+    "stroke": 1.75,
+    "fill": "none"
+  },
+  "labels": {
+    "panel_format": "(a)",
+    "panel_anchor": "top-left",
+    "title_anchor": "top-left",
+    "legend_position": "bottom"
+  },
+  "symbols": [
+    { "id": "obj-reactor", "role": "反应器 / 腔体外框" },
+    { "id": "obj-electrode", "role": "电极 / 极板" },
+    { "id": "obj-membrane", "role": "膜 / 隔层" },
+    { "id": "obj-particle", "role": "颗粒 / 催化剂" },
+    { "id": "obj-inlet", "role": "进料 / 出口流道" },
+    { "id": "obj-charge", "role": "载流子 / 离子" },
+    { "id": "ico-flow", "role": "流程方向图标" },
+    { "id": "mk-arrow", "role": "箭头端点" }
+  ],
+  "export": {
+    "svg_decimals": 1,
+    "png": false
+  },
+  "decisions": [
+    "默认采用 Okabe–Ito 色盲友好 8 色；输入给参考色时整体替换 palette 的 hex，角色名不变。",
+    "字号只保留 5 档，避免同层级文字出现第三个字号。",
+    "图标统一 24×24 网格、1.75 线宽、currentColor，保证与正文字重相称。"
+  ]
+}

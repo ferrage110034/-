@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-label="符号库与图层配方范式">
+  <!-- 范式文件：每个 SVG 都自带这份 <defs>（复制过来），保证单文件自包含、离线可开。
+       分两类：
+         A 类 近方形对象 / 图标 / 箭头 → <symbol> + <use>
+         B 类 宽条形对象（电极、膜、腔体、流程框）→ 直接写 <rect>（配方），不要用 <use> 拉伸
+       颜色/字号/线宽全部来自 style_profile.json，不允许出现 profile 之外的值。 -->
+
+  <defs>
+    <marker id="mk-arrow" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#1B1B1B"/>
+    </marker>
+
+    <symbol id="obj-particle" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="6" fill="#E69F00" stroke="#1B1B1B" stroke-width="1.5"/>
+    </symbol>
+
+    <symbol id="obj-charge" viewBox="0 0 24 24">
+      <circle cx="9" cy="12" r="4.5" fill="#D55E00" stroke="#1B1B1B" stroke-width="1.25"/>
+      <path d="M 15 12 H 21" stroke="#1B1B1B" stroke-width="1.25" marker-end="url(#mk-arrow)"/>
+    </symbol>
+
+    <symbol id="ico-flow" viewBox="0 0 24 24">
+      <path d="M 3 12 H 17" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+      <path d="M 14 7 L 20 12 L 14 17" fill="none" stroke="currentColor"
+            stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="800" fill="#FFFFFF"/>
+
+  <!-- A 类：symbol 实例化（目标框接近方形） -->
+  <g id="demo-a" transform="translate(64, 96)">
+    <use href="#obj-particle" x="0"   y="0" width="56" height="56"/>
+    <use href="#obj-charge"   x="96"  y="0" width="56" height="56"/>
+    <g color="#1B1B1B">
+      <use href="#ico-flow"   x="192" y="0" width="56" height="56"/>
+    </g>
+    <text x="0" y="88" font-family="Inter, Helvetica Neue, Arial, sans-serif" font-size="20" fill="#1B1B1B">A 类：&lt;symbol&gt; + &lt;use&gt;（近方形）</text>
+  </g>
+
+  <!-- B 类：宽条形用图层配方直接画 rect，rx/fill/stroke 全部取 token -->
+  <g id="demo-b" transform="translate(64, 240)">
+    <rect x="0" y="0" width="640" height="34" rx="4" fill="#0072B2" stroke="#1B1B1B" stroke-width="1.5"/>
+    <rect x="0" y="52" width="640" height="14" rx="4" fill="#C9C9C9" stroke="#7A7A7A" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <rect x="0" y="84" width="640" height="34" rx="4" fill="#D55E00" stroke="#1B1B1B" stroke-width="1.5"/>
+    <text x="0" y="150" font-family="Inter, Helvetica Neue, Arial, sans-serif" font-size="20" fill="#1B1B1B">B 类：宽条形 = 图层配方 &lt;rect&gt;（rx=4 / fill=角色色 / stroke=ink / stroke-width=detail）</text>
+  </g>
+
+  <g id="demo-arrow" transform="translate(64, 430)">
+    <line x1="0" y1="0" x2="240" y2="0" stroke="#1B1B1B" stroke-width="1.5" marker-end="url(#mk-arrow)"/>
+    <text x="0" y="36" font-family="Inter, Helvetica Neue, Arial, sans-serif" font-size="20" fill="#1B1B1B">箭头只走 mk-arrow，大小与线宽成固定比例</text>
+  </g>
+</svg>
